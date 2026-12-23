@@ -30,9 +30,7 @@ h1, h2 { text-wrap: balance; }
 .video-label svg { width: .7em; height: .85em; fill: currentColor; }
 .video-label small { opacity: .6; }
 
-@view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
@@ -57,10 +55,9 @@ main { flex: 1; }
 [lang='ko'] { letter-spacing: -.02em; }
 
 /* --- warmth --------------------------------------------------------------- */
-/* Heating is quick, cooling is not. The curve is close to how a warm surface
-   loses heat: most of it early, a trace for a long while. */
-a { transition: color 9s cubic-bezier(.12, .62, .3, 1); }
-a:hover, a:focus-visible, a:active { color: var(--hot); transition: color .12s linear; }
+/* A link is hot while it is touched. The warmth that stays in works opened a
+   while ago is set once by the script when the page loads; nothing fades. */
+a:hover, a:focus-visible, a:active { color: var(--hot) !important; }
 
 /* --- the running line ------------------------------------------------------ */
 .run { font-size: var(--run); line-height: 1.06; letter-spacing: -.035em; font-weight: 500; font-kerning: normal; }
@@ -77,19 +74,14 @@ a:hover, a:focus-visible, a:active { color: var(--hot); transition: color .12s l
 .index li::after { letter-spacing: 0; }
 
 /* A picture is a word: as tall as the line, its own width, slightly dropped so
-   the text runs past its middle. It swells when warm, and shrinks as it cools. */
+   the text runs past its middle. Point at the picture itself to see it larger. */
 .index img, .shows .run img {
   display: inline-block; height: 1.3em; width: auto; vertical-align: -.31em; margin: 0 .06em;
   transform-origin: var(--ox, 50%) var(--oy, 50%);
-  transition: transform 2.6s cubic-bezier(.16, .7, .2, 1), z-index 0s 1.2s;
+  transition: transform .15s ease-out;
   position: relative; z-index: 0;
 }
-@media (hover: hover) {
-  .index a:hover img, .index a:focus-visible img, .shows a:hover img, .shows a:focus-visible img { transform: scale(3.1); z-index: 5; transition: transform .7s cubic-bezier(.2, .8, .2, 1), z-index 0s; }
-  .index a:has(img + img):is(:hover, :focus-visible) img { transform: scale(2.2); }
-  .index a:has(img + img):is(:hover, :focus-visible) img:first-of-type { transform-origin: 100% var(--oy, 50%); }
-  .index a:has(img + img):is(:hover, :focus-visible) img:last-of-type { transform-origin: 0% var(--oy, 50%); }
-}
+@media (hover: hover) { .index img:hover, .shows .run img:hover { transform: scale(3.1); z-index: 5; } }
 
 /* --- grid ------------------------------------------------------------------ */
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); }

@@ -30,15 +30,13 @@ h1, h2 { text-wrap: balance; }
 .video-label svg { width: .7em; height: .85em; fill: currentColor; }
 .video-label small { opacity: .6; }
 
-@view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
 /* 5 — Colour. Fields edge to edge, no gaps and no lines between them. --c is the
    work's own colour, --ink black or white, whichever reads better on it. */
-:root { --m: clamp(16px, 1.55vw, 30px); --base: clamp(.98rem, 1.06vw, 1.3rem); --slow: .7s cubic-bezier(.2, .7, .1, 1); }
+:root { --m: clamp(16px, 1.55vw, 30px); --base: clamp(.98rem, 1.06vw, 1.3rem); }
 body { background: var(--c, #fff); color: var(--ink, #000); font: 400 var(--base)/1.42 Hahmlet, 'Noto Serif KR', Georgia, serif; }
 [lang='ko'] { font-family: Hahmlet, 'Noto Serif KR', serif; letter-spacing: -.03em; }
 b { font-weight: 600; }
@@ -48,7 +46,7 @@ a:hover, .u { text-decoration: underline; text-decoration-thickness: 1px; text-u
 .tate { writing-mode: vertical-rl; font-family: 'Noto Serif KR', Hahmlet, serif; font-weight: 700; letter-spacing: 0; line-height: 1.12; }
 
 .menu { background: #fff; color: #000; padding: var(--m); display: grid; gap: 1.2em; align-content: start; font-size: clamp(1.1rem, 1.5vw, 1.9rem); line-height: 1.24; letter-spacing: -.01em; }
-.menu nav { display: grid; justify-items: start; } .menu [aria-current] { font-weight: 700; } .menu a { transition: font-weight .3s; } .menu .me [lang='ko'] { margin-left: .15em; }
+.menu nav { display: grid; justify-items: start; } .menu [aria-current] { font-weight: 700; } .menu .me [lang='ko'] { margin-left: .15em; }
 .end { background: #fff; color: #000; padding: var(--m); display: flex; justify-content: space-between; align-items: end; gap: 2em; }
 
 /* --- the fields -------------------------------------------------------------------------- */
@@ -57,13 +55,11 @@ a:hover, .u { text-decoration: underline; text-decoration-thickness: 1px; text-u
 .field a:hover { text-decoration: none; }
 .name, .year { position: absolute; z-index: 1; left: 0; pointer-events: none; } .name { top: 0; right: 0; font-size: clamp(1.05rem, 1.5vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } .year { bottom: 0; }
 .name > span, .year > span { display: inline-block; background: var(--c); padding: calc(var(--m) * .62) var(--m) calc(var(--m) * .7); } .year > span { padding-right: .6em; } .name > span { max-width: 32em; }
-.shot { --w: min(100cqw - var(--strip), (100cqh - var(--top)) * var(--r)); --strip: calc(var(--m) + 3.7em); --top: 4.5em; position: absolute; right: 0; bottom: 0; width: var(--w); height: calc(var(--w) / var(--r)); display: flex; overflow: hidden; transition: width var(--slow), height var(--slow); }
+.shot { --w: min(100cqw - var(--strip), (100cqh - var(--top)) * var(--r)); --strip: calc(var(--m) + 3.7em); --top: 4.5em; position: absolute; right: 0; bottom: 0; width: var(--w); height: calc(var(--w) / var(--r)); display: flex; overflow: hidden; }
 .shot > span { flex: calc(var(--ar) * 100) 1 0; min-width: 0; } .shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx) var(--fy); }
 .first .shot { --top: 6em; }
-@media (hover: hover) { .field a:hover .shot { width: 100cqw; height: 100cqh; } }
-.field a:focus-visible { outline: 4px solid var(--ink); outline-offset: -8px; } .field a:focus-visible .shot { width: 100cqw; height: 100cqh; }
-/* An upright picture keeps clear of the title: its subject stands to the top. */
-@media (hover: hover) { .field.tall a:hover .shot { height: calc(100cqh - var(--top)); } }
+.field a:hover .name > span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+.field a:focus-visible { outline: 0; } .field a:focus-visible::after { content: ''; position: absolute; inset: 5px; z-index: 2; border: 3px solid #fff; outline: 3px solid #000; }
 
 /* --- a work: the same field, the size of the window --------------------------------------- */
 .open { display: grid; grid-template: auto 1fr auto / 1fr 2fr; min-height: 100svh; } .open .menu { grid-area: 1 / 1; } .open h1 { grid-area: 1 / 2 / 3 / 3; padding: calc(var(--m) * .5) var(--m) calc(var(--m) * 1.2); font-weight: 600; line-height: .98; letter-spacing: -.035em; }
@@ -94,13 +90,13 @@ sup { font-size: .66em; line-height: 0; } .notes { margin-top: 3.5rem; display: 
 .cols-2 { display: grid; grid-template-columns: 1fr 3fr; min-height: 100svh; } .stick { position: sticky; top: 0; align-self: start; }
 .years section { display: grid; grid-template-columns: 1fr; } .years section > h2 { position: sticky; top: 0; z-index: 2; margin: 0; height: 0; padding-left: 0; font-weight: 600; font-size: clamp(1.1rem, 1.5vw, 1.9rem); line-height: 1.24; } .years section > h2 { transform: translate(-5.2em, var(--m)); }
 .show { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto 24.4vw; height: 12.4vw; min-height: 9.5rem; } .what { padding: var(--m) var(--m) var(--m) 0; display: flex; flex-direction: column; justify-content: space-between; } .show h3 { font-size: clamp(1.1rem, 1.5vw, 1.9rem); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; } .poster { height: 100%; min-height: 0; } .poster img { height: 100%; width: auto; max-width: 20vw; object-fit: cover; }
-.stripes { grid-column: 3; display: flex; min-width: 0; } .stripes a { flex: 1 1 0; min-width: 0; background: var(--c); color: var(--ink); padding: calc(var(--m) * .7) calc(var(--m) * .7); transition: flex-grow var(--slow); overflow: hidden; line-height: 1.25; } .stripes a:hover { flex-grow: 2.2; text-decoration: none; }
+.stripes { grid-column: 3; display: flex; min-width: 0; } .stripes a { flex: 1 1 0; min-width: 0; background: var(--c); color: var(--ink); padding: calc(var(--m) * .7) calc(var(--m) * .7); overflow: hidden; line-height: 1.25; }
 .card { padding: var(--m); display: grid; gap: 1em; } .cv .card { overflow-x: clip; } .cv .card .tate { font-size: 8.4vw; font-weight: 800; line-height: 1; margin: calc(var(--m) * .6) 0; } 
 .record { padding: var(--m) var(--m) 4rem 0; display: grid; gap: 3.2em; } .record .lines li { position: relative; padding-right: 7em; } .record .wide { grid-column: 3 / -1; } .chips { position: absolute; right: 0; top: 0; bottom: 0; display: flex; } .chips i { width: 2em; background: var(--c); }
 
 /* --- contact --------------------------------------------------------------------------------------- */
 .spectrum { position: relative; height: 100svh; min-height: 36rem; } .spectrum .menu, .spectrum .card { position: absolute; z-index: 1; background: #fff; } .spectrum .menu { top: 0; left: 0; width: 25%; } .spectrum .card { right: 0; bottom: 0; width: 50%; grid-template-columns: 1fr 1fr; align-items: end; gap: 1.6em var(--m); } .mail { grid-column: 1 / -1; font-size: clamp(1.5rem, 3.4vw, 4.4rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
-.bars { display: flex; height: 100%; } .bars li { flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--c); color: var(--ink); transition: flex-grow var(--slow); } .bars li:hover { flex-grow: 2.4; } .bars a { display: block; height: 100%; } .bars li:focus-within { flex-grow: 2.4; } .bars a:focus-visible { outline-offset: -6px; } .bars span { writing-mode: vertical-rl; margin-top: max(34svh, 15rem); max-height: 38svh; padding: 0 .5em; opacity: 0; transition: opacity .3s; font-weight: 600; font-size: 1.4em; line-height: 1.25; } .bars li:hover span, .bars a:focus-visible span { opacity: 1; }
+.bars { display: flex; height: 100%; } .bars li { flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--c); color: var(--ink); } .bars a { display: block; height: 100%; } .bars a:focus-visible { outline-offset: -6px; } .bars span { writing-mode: vertical-rl; margin-top: max(34svh, 15rem); max-height: 38svh; padding: 0 .5em; opacity: 0; font-weight: 600; font-size: clamp(.95rem, 1.35vw, 1.7rem); line-height: 1.2; } .bars li:hover span, .bars a:focus-visible span { opacity: 1; }
 
 @media (min-width: 861px) and (max-width: 1500px) {
   .show { min-height: 11.6rem; } .stripes a:not(:only-child) { writing-mode: vertical-rl; font-size: .9em; line-height: 1.2; }

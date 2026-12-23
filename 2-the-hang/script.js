@@ -21,7 +21,7 @@ const room = () => wall.scrollWidth - wall.clientWidth;
 const step = () => {
   const d = target - wall.scrollLeft;
   if (Math.abs(d) < 0.6) { wall.scrollLeft = target; target = null; frame = 0; return; }
-  wall.scrollLeft += Math.abs(d) < 6 ? Math.sign(d) : d * 0.13;
+  wall.scrollLeft += Math.abs(d) < 6 ? Math.sign(d) : d * 0.24;
   frame = requestAnimationFrame(step);
 };
 const walk = to => {
@@ -32,6 +32,8 @@ const walk = to => {
 wall.addEventListener('wheel', e => {
   if (!wide.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || room() <= 0) return;
   e.preventDefault();
+  // A trackpad moves the wall directly; only the jumps of a mouse wheel are evened out.
+  if (e.deltaMode === 0 && Math.abs(e.deltaY) < 50) { target = null; wall.scrollLeft += e.deltaY; return; }
   walk((target ?? wall.scrollLeft) + e.deltaY * (e.deltaMode === 1 ? 32 : 1.25));
 }, { passive: false });
 addEventListener('pointerdown', () => { target = null; cancelAnimationFrame(frame); frame = 0; });

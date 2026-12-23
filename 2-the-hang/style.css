@@ -30,9 +30,7 @@ h1, h2 { text-wrap: balance; }
 .video-label svg { width: .7em; height: .85em; fill: currentColor; }
 .video-label small { opacity: .6; }
 
-@view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
@@ -50,7 +48,7 @@ body {
 }
 cite { font-style: italic; }
 cite [lang='ko'], cite[lang='ko'], [lang='ko'] cite { font-style: normal; }
-a { text-decoration: underline transparent; text-decoration-thickness: .055em; text-underline-offset: .18em; transition: text-decoration-color .2s; }
+a { text-decoration: underline transparent; text-decoration-thickness: .055em; text-underline-offset: .18em; }
 a:hover, .u, .flow p a { text-decoration-color: currentColor; }
 .hung > a, .hung > a:hover { text-decoration: none; }
 .hung > a:hover cite { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .18em; }
@@ -162,7 +160,7 @@ body { min-height: 100svh; display: flex; flex-direction: column; } .wall { flex
      for each work, and a dot for whoever is looking. */
   .floor { position: fixed; inset: auto 0 0; height: var(--floor-h); background: linear-gradient(#d3d5d4, #dfe1e0); }
   .plan { position: absolute; inset: 50% calc(var(--m) + 2svh) auto; height: 1px; background: rgb(0 0 0 / .32); }
-  .plan i { position: absolute; top: -2px; height: 4px; background: var(--ink); cursor: pointer; transition: height .2s, top .2s; }
+  .plan i { position: absolute; top: -2px; height: 4px; background: var(--ink); cursor: pointer; }
   .plan i::before { content: ''; position: absolute; inset: -14px -1px; }
   .plan i.t { height: 1px; top: 0; background: #0009; }
   .plan i:hover { top: -5px; height: 7px; }
