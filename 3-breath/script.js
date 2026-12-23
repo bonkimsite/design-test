@@ -35,9 +35,18 @@ if (row) {
   };
   const turn = i => { if (i === at) return; at = i; row.classList.toggle('open', i >= 0); lis.forEach((li, j) => li.classList.toggle('in', j === i)); lay(); };
 
-  row.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !small.matches) { const li = e.target.closest('li'); if (li) turn(lis.indexOf(li)); } });
+  // A slit opens when the mouse rests on it for a moment. If it opened at once, the
+  // slits crossed on the way would push the one that is meant away from the pointer.
+  const REST = 90, STILL = 4;
+  let resting = 0, x = 0, y = 0;
+  row.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || small.matches || (resting && Math.hypot(e.clientX - x, e.clientY - y) < STILL)) return;
+    clearTimeout(resting); resting = 0; x = e.clientX; y = e.clientY;
+    const i = lis.indexOf(e.target.closest('li'));
+    if (i >= 0 && i !== at) resting = setTimeout(() => { resting = 0; turn(i); }, REST);
+  });
   // Only for a mouse: a finger also "leaves" when it lifts, just before the click.
-  row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !small.matches) turn(-1); });
+  row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !small.matches) { clearTimeout(resting); resting = 0; turn(-1); } });
   row.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && !small.matches) turn(lis.indexOf(e.target.closest('li'))); });
   row.addEventListener('focusout', () => { if (!small.matches) turn(-1); });
   // On a tablet the first touch opens, the second goes in.

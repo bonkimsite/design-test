@@ -6,7 +6,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; f
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; background: var(--avg); }
 a { color: inherit; text-decoration: none; }
-b, strong { font-weight: inherit; }
+b, strong { font-weight: 600; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; font: inherit; }
 th { font-weight: inherit; text-align: start; }
@@ -15,6 +15,7 @@ small { font-size: inherit; }
 /* Korean breaks between words, never inside one. */
 html { font-synthesis-style: none; }
 [lang='ko'] { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; font-style: normal; }
+.nb { white-space: nowrap; } /* a word and its particle, see hold() in core.mjs */
 p { text-wrap: pretty; }
 h1, h2 { text-wrap: balance; }
 
@@ -64,7 +65,7 @@ a:hover, .u, .prose p a { text-decoration-color: currentColor; }
 .label { display: flex; flex-direction: column; gap: .5em; line-height: 1.36; }
 .label > span + span { color: var(--soft); }
 .frame { display: block; }
-.frame img { width: 100%; }
+.frame img { width: 100%; } .frame picture { display: contents; }
 
 /* --- the wall, upright: a column of works ----------------------------------- */
 .wall { flex: 1; display: grid; gap: 4.5rem; padding: 3rem var(--m) 5rem; align-content: start; }
@@ -84,7 +85,13 @@ a:hover, .u, .prose p a { text-decoration-color: currentColor; }
 .row { display: flex; gap: .8rem; width: 100%; max-width: calc(var(--sum) * var(--tall) * 1svh); margin-inline: auto; }
 .row figure { flex: calc(var(--ar) * 100) 1 0; min-width: 0; }
 figcaption, .cap { color: var(--soft); margin-top: .8em; } .cap { margin-top: 0; } figcaption { overflow-wrap: anywhere; }
-@media (max-width: 640px) { .row:has(figcaption) { flex-wrap: wrap; row-gap: 1.6rem; } .row:has(figcaption) figure { min-width: 40%; max-width: calc(var(--ar) * 72vw); } }
+/* On a phone the rows are taken apart: a lying picture gets the whole width, two
+   upright ones share it. The many sheets of the drawings stay in pairs. */
+@media (max-width: 640px) {
+  .rows { display: flex; flex-wrap: wrap; justify-content: center; } .rows:has(figcaption) { row-gap: 1.6rem; } .row { display: contents; } .rows > .cap { flex: 0 0 100%; }
+  .row figure { min-width: clamp(44%, calc((var(--ar) - 1) * 500%), 100%); max-width: calc(var(--ar) * 78svh); }
+  .sheets .row figure { min-width: 44%; }
+}
 .prose { font-size: 1.16em; line-height: 1.52; width: 100%; max-width: 35em; margin-inline: auto; }
 .prose p + p { margin-top: .8em; }
 .prose h2 { font-style: italic; } .prose h2:has([lang='ko']), [lang='ko'] .prose h2 { font-style: normal; font-weight: 600; }
@@ -152,7 +159,7 @@ figcaption, .cap { color: var(--soft); margin-top: .8em; } .cap { margin-top: 0;
 
   .home { --u: min(1.05svh, .57vw); } .wall .vinyl { font-size: calc(9.6 * var(--u)); }
   .home .wall { gap: 0; } .home .name { margin-top: calc(var(--line) - 10 * var(--u)); flex: 1 0 auto; padding-right: calc(5 * var(--u)); }
-  .home .hung { margin-right: var(--m); } .home picture { display: contents; }
+  .home .hung { margin-right: var(--m); }
   .empty { justify-content: normal; } .alone { margin: 43svh 0 0 auto; width: 17em; font-size: 1em; translate: calc(-38vw + 50%) 0; }
   .empty::after, .home .wall::after { display: none; }
 }

@@ -6,7 +6,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; f
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; background: var(--avg); }
 a { color: inherit; text-decoration: none; }
-b, strong { font-weight: inherit; }
+b, strong { font-weight: 600; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; font: inherit; }
 th { font-weight: inherit; text-align: start; }
@@ -15,6 +15,7 @@ small { font-size: inherit; }
 /* Korean breaks between words, never inside one. */
 html { font-synthesis-style: none; }
 [lang='ko'] { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; font-style: normal; }
+.nb { white-space: nowrap; } /* a word and its particle, see hold() in core.mjs */
 p { text-wrap: pretty; }
 h1, h2 { text-wrap: balance; }
 
@@ -49,7 +50,7 @@ body {
 [lang='ko'] { font-weight: 320; letter-spacing: -.01em; }
 main { flex: 1; }
 a:hover { opacity: .6; }
-i { font-style: normal; color: var(--soft); }
+i { font-style: normal; color: var(--soft); } b { font-weight: 500; }
 .u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 .big { font-size: clamp(2.1rem, 5.4vw, 6.6rem); line-height: 1.1; font-weight: 250; letter-spacing: -.028em; text-align: center; text-wrap: balance; }
 .big [lang='ko'], .big[lang='ko'] { font-weight: 220; letter-spacing: -.05em; line-height: 1.22; }
@@ -96,6 +97,11 @@ figure figcaption, .caption { margin-top: 1em; text-align: center; color: var(--
 .slot img { width: 100%; }
 .bleed { width: 100%; } .bleed .slot { height: calc(100svh - 4.6rem); min-height: 22rem; }
 .bleed .slot img { height: 100%; object-fit: cover; object-position: var(--fx) var(--fy); }
+/* Only a wide window is filled. In an upright or a low one the opening photograph is
+   shown whole, so that its edges, and the title under it, are there to see. */
+@media (max-aspect-ratio: 4/3), (max-height: 560px) {
+  .bleed .slot { height: auto; min-height: 0; } .bleed .slot img { height: auto; width: min(100%, (100svh - 4.6rem) * var(--ar)); margin-inline: auto; }
+}
 .wide { width: calc(100% - 2 * var(--m)); margin-inline: auto; }
 .tall { width: min(46vw, 86svh * var(--r, .72)); margin-inline: auto; }
 .tall .slot { width: fit-content; margin: auto; } .tall .slot img { max-height: 92svh; width: auto; margin: auto; }
@@ -128,7 +134,7 @@ article > .part + .part, .cv main > .part { margin-top: clamp(3rem, 6vw, 7rem); 
 /* --- exhibitions ------------------------------------------------------------------- */
 .year { margin-top: clamp(3rem, 8vw, 9rem); } .year .big { margin-bottom: clamp(1.6rem, 3.6vw, 4rem); }
 .shows .pictured > :last-child { color: var(--soft); } .shows .pictured b { color: var(--ink); }
-.shows b { font-size: 1.35em; font-weight: 320; line-height: 1.3; } .shows li + li { margin-top: 1.8em; }
+.shows .with { display: block; margin-top: .4em; color: var(--ink); } .shows b { font-size: 1.35em; font-weight: 320; line-height: 1.3; } .shows li + li { margin-top: 1.8em; }
 .shows .pictured { align-items: center; margin-block: clamp(1.8rem, 3vw, 3.4rem); }
 .shows .slit { width: min(100%, 24vw); margin-left: auto; } .shows .slit img { width: 100%; }
 @media (min-width: 761px) {
@@ -155,8 +161,7 @@ main:has(.light:focus-visible)::after { content: ''; position: fixed; inset: 6px
   /* On a phone the slits are whole pictures, one under the other. */
   .slits .slit { flex: none; height: auto; background: none; } .slits img { position: static; width: 100%; height: auto; max-height: 74svh; object-position: var(--fx) var(--fy); }
   .name { height: auto; font-size: 1rem; padding-top: .6em; text-align: center; } .name > span, .slits li.in .name > span { width: auto; font-size: 1em; opacity: 1 !important; }
-  .bleed .slot { height: 62svh; min-height: 0; }
-  .tall, .low { width: calc(100% - 2 * var(--m)); } .set { width: calc(100% - 2 * var(--m)); }
+  .tall, .low { width: calc(100% - 2 * var(--m)); } .tall .slot { width: auto; } .tall .slot img { width: min(100%, 92svh * var(--ar)); max-height: none; } .set { width: calc(100% - 2 * var(--m)); }
   .row { flex-wrap: wrap; } .row figure { min-width: 38%; }
   .foot { grid-auto-flow: row; gap: .3em; } .foot > * { text-align: center !important; }
   .home .credit { font-size: .86rem; }

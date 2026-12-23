@@ -11,25 +11,22 @@ document.addEventListener('click', e => {
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Heat stays after the hand has gone: a work that was opened is still warm for a
-// few minutes, and a little cooler each time a page is loaded.
+// few minutes, and a little cooler each time a page is loaded. Only works keep it,
+// wherever they are listed; the words of the menu never do.
 const HALF_LIFE = 45_000, KEY = 'residual-heat';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const keyOf = a => a.pathname.replace(/index\.html$/, '');
-addEventListener('click', e => {
-  const a = e.target.closest?.('a[href]');
-  if (!a) return;
+addEventListener('pageshow', () => {
   const now = Date.now(), kept = Object.fromEntries(Object.entries(load()).filter(([, at]) => now - at < HALF_LIFE * 6));
-  kept[keyOf(a)] = now;
-  try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {}
-});
-function warm() {
-  const now = Date.now(), kept = load();
-  for (const a of document.querySelectorAll('.run a[href]')) {
+  if (document.body.matches('.work, .reader')) {
+    kept[keyOf(location)] = now;
+    try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {}
+  }
+  for (const a of document.querySelectorAll('.index a[href], .shows .with a[href]')) {
     const at = kept[keyOf(a)], h = at ? 0.5 ** ((now - at) / HALF_LIFE) : 0;
     a.style.color = h < 0.04 ? '' : `color-mix(in oklab, var(--hot) ${(h * 100).toFixed(1)}%, var(--ink))`;
   }
-}
-addEventListener('pageshow', warm);
+});
 
 // A picture grows away from the nearest edge, so it never leaves the window.
 const GROWTH = 2.1; // 3.1 times its size, as in the stylesheet

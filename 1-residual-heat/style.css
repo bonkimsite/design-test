@@ -6,7 +6,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; f
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; background: var(--avg); }
 a { color: inherit; text-decoration: none; }
-b, strong { font-weight: inherit; }
+b, strong { font-weight: 600; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; font: inherit; }
 th { font-weight: inherit; text-align: start; }
@@ -15,6 +15,7 @@ small { font-size: inherit; }
 /* Korean breaks between words, never inside one. */
 html { font-synthesis-style: none; }
 [lang='ko'] { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; font-style: normal; }
+.nb { white-space: nowrap; } /* a word and its particle, see hold() in core.mjs */
 p { text-wrap: pretty; }
 h1, h2 { text-wrap: balance; }
 
@@ -92,6 +93,7 @@ a:hover, a:focus-visible, a:active { color: var(--hot) !important; }
 
 .hero { margin-top: calc(var(--m) * .6); } .hero > a { display: block; }
 .hero img { width: 100%; height: calc(100svh - var(--run) * 1.06 - var(--m) * 2.6 - 5.2em); min-height: 20rem; object-fit: cover; object-position: 40% 66%; }
+@media (max-aspect-ratio: 1/1) { .hero img { object-position: 50% 60%; } } /* upright windows get the upright photograph */
 .hero figcaption { margin-top: .7em; }
 .hero .mid { grid-column: 4 / 10; }
 .hero .end { grid-column: 10 / -1; }
@@ -108,15 +110,19 @@ article > .detail { margin-top: 1.5em; }
 article > .detail + * { margin-top: 0; }
 article > .pic + .pic, article > .rows + .rows, article > .pic + .rows, article > .rows + .pic { margin-top: var(--gut); }
 
-.pic img, .pic .video { grid-column: 4 / -1; width: 100%; }
-.pic.full img { grid-column: 1 / -1; }
+/* A picture is as wide as its columns, but never taller than the window (--fit).
+   What takes the whole width either fills it or stops where the text does, at ten
+   of the twelve columns: a little short of the edge would look like a mistake. */
+.pic > img, .pic > .video { --fit: calc((100svh - 2 * var(--m)) * var(--ar)); grid-column: 4 / -1; width: min(100%, var(--fit)); } .pic > .video { --ar: 1.7778; }
+.pic.full > img, .row { --ten: calc((100% + var(--gut)) * 10 / 12 - var(--gut)); --all: clamp(0px, (var(--fit) - 100% + 1px) * 9999, 100%); }
+.pic.full > img { grid-column: 1 / -1; width: max(min(var(--fit), var(--ten)), var(--all)); }
 .pic.tall img { grid-column: 4 / 10; }
 .pic { align-items: end; }
 .pic figcaption { grid-row: 1; padding-right: 1em; }
 .pic.full figcaption { grid-row: 2; grid-column: 4 / -1; margin-top: .7em; }
 
 .rows { display: grid; gap: var(--gut); }
-.row { display: flex; gap: var(--gut); align-items: flex-start; }
+.row { display: flex; gap: var(--gut); align-items: flex-start; --fit: calc((100svh - 2 * var(--m)) * var(--sum)); max-width: max(min(var(--fit), var(--ten)), var(--all)); }
 .row figure { flex: calc(var(--ar) * 100) 1 0; min-width: 0; }
 .row img { width: 100%; }
 .row figcaption { margin-top: .6em; }
@@ -159,6 +165,7 @@ section > h2.side.small { padding-top: .32em; }
 .shows .side { grid-column: 1 / 2; padding-top: 1.1em; }
 .shows li { display: grid; grid-template-columns: subgrid; grid-template-columns: 9fr 2fr; column-gap: var(--gut); align-items: baseline; }
 .shows .run { line-height: 1.34; }
+.shows li .small { color: var(--soft); } .shows .with { color: var(--ink); }
 
 /* --- cv, contact ------------------------------------------------------------- */
 .lead { margin: clamp(2rem, 9vw, 11rem) 0 clamp(3rem, 6vw, 7rem); align-items: baseline; }
@@ -170,7 +177,7 @@ section > h2.side.small { padding-top: .32em; }
 /* --- tablets: larger pictures ------------------------------------------------- */
 @media (max-width: 1000px) {
   :root { --u: 1vw; }
-  .index .run { font-size: 4.3vw; } .index img { height: 9.2vw; } .index .pics { grid-column-end: 4; } .index .name { grid-column-start: 4; }
+  .index .run, .shows .run { font-size: 4.3vw; } .shows li { grid-template-columns: 8fr 3fr; } .index img { height: 9.2vw; } .index .pics { grid-column-end: 4; } .index .name { grid-column-start: 4; }
 }
 
 /* --- phones ------------------------------------------------------------------ */
@@ -186,13 +193,18 @@ section > h2.side.small { padding-top: .32em; }
   .index img { display: block; height: auto; width: 100%; margin: calc(var(--run) * .16) 0 0; }
   .index a:has(img + img) img { display: inline-block; vertical-align: top; }
   .index a:has(img + img) img:first-of-type { width: calc(35.2% - 3px); } .index a:has(img + img) img:last-of-type { width: calc(64.8% - 3px); margin-left: 6px; }
+  /* Under a work the list is a list again: year, a small picture, the title. */
+  .more .index { margin-top: 0; } .more .index li { display: grid; grid-template-columns: 3.2em 20vw minmax(0, 1fr); column-gap: .9em; align-items: center; } .more .index li + li { margin-top: .75em; }
+  .more .index a { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: center; } .more .index .when { order: 0; margin: 0; } .more .index .said .when { visibility: hidden; }
+  .more .index .run { font-size: var(--read); line-height: 1.18; letter-spacing: -.02em; } .more .index .pics { grid-area: 1 / 1; } .more .index .name { grid-area: 1 / 2; } .more .index a:not(:has(.pics)) .name { grid-column: 1 / -1; }
+  .more .index a.run img { width: 100%; margin: 0; } .more .index img + img { display: none; }
   .hero img { height: auto; aspect-ratio: 4 / 5; object-position: 50% 50%; }
   .hero figcaption { row-gap: .8em; } .hero .side { grid-column: 1 / 4; } .hero .mid { grid-column: 1 / -1; grid-row: 1; } .hero .end { grid-column: 4 / -1; }
   .detail .d0, .detail .d1, .detail .d2 { grid-column: 1 / -1; }
   .pic img, .pic .video, .pic.tall img { grid-column: 1 / -1; }
   .pic figcaption, .pic.full figcaption { grid-row: 2; grid-column: 1 / -1; margin-top: .6em; }
   section > h2.side.small { padding: 0 0 .7em; }
-  .row { flex-wrap: wrap; } .row figure { min-width: 34%; }
+  .row { flex-wrap: wrap; max-width: none; } .row figure { min-width: 34%; }
   .lines li, .lines.four li { grid-template-columns: 1fr auto; gap: 0 1em; padding: .5em 0; }
   .lines li > :nth-child(1) { grid-column: 1; } .lines li > :nth-child(2) { grid-column: 1; grid-row: 2; }
   .lines li > :nth-child(3) { grid-column: 1; grid-row: 3; } .lines.four li > :nth-child(4) { grid-column: 2; grid-row: 1; }
@@ -200,6 +212,6 @@ section > h2.side.small { padding-top: .32em; }
   .cols { columns: 2; }
   .foot { grid-template-columns: 1fr; }
   .shows ul, .shows .side { grid-column: 1 / -1; } .shows li { grid-template-columns: 1fr; padding-bottom: 1.4em; } .shows .side { padding: 0 0 .4em; }
-  .shows .run { line-height: 1.1; } .shows .run img { display: block; height: auto; width: 62%; margin: .25em 0 .2em; } .shows .small { margin-top: .4em; }
+  .shows .run { font-size: var(--run); line-height: 1.1; } .shows .run img { display: block; height: auto; width: 62%; margin: .25em 0 .2em; } .shows li .small { margin-top: .4em; }
   .title sup { top: -1.5em; font-size: .36em; }
 }
