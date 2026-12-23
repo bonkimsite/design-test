@@ -1,0 +1,174 @@
+/* Shared ground: a reset, and the behaviour every direction must have. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; font: inherit; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; background: var(--avg); }
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; font: inherit; }
+th { font-weight: inherit; text-align: start; }
+small { font-size: inherit; }
+
+/* Korean breaks between words, never inside one. */
+html { font-synthesis-style: none; }
+[lang='ko'] { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; font-style: normal; }
+p { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; inset: 0 auto auto 0; z-index: 99; padding: .75rem 1rem; background: #000; color: #fff; transform: translateY(-110%); }
+.skip:focus { transform: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.video { position: relative; display: block; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.video img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx) var(--fy); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-label { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .6em; padding: .5em .8em; background: #fff; color: #000; line-height: 1.2; }
+.video-label svg { width: .7em; height: .85em; fill: currentColor; }
+.video-label small { opacity: .6; }
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* 2 — The hang. A wall, a floor, labels. Upright screens get the same wall
+   turned ninety degrees: one work under the other. */
+:root {
+  --wall: #eff0ef; --floor: #d9dbda; --ink: #161616; --soft: #5c5e5d;
+  --m: clamp(16px, 2.2vw, 40px);
+  --label: 15.5px;
+}
+body {
+  background: var(--wall); color: var(--ink);
+  font: 400 var(--label)/1.4 'STIX Two Text', 'Noto Serif KR', 'Times New Roman', serif;
+  font-synthesis: none;
+}
+cite { font-style: italic; }
+cite [lang='ko'], cite[lang='ko'], [lang='ko'] cite { font-style: normal; }
+a { text-decoration: underline transparent; text-decoration-thickness: .055em; text-underline-offset: .18em; transition: text-decoration-color .2s; }
+a:hover, .u, .flow p a { text-decoration-color: currentColor; }
+.hung > a, .hung > a:hover { text-decoration: none; }
+.hung > a:hover cite { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .18em; }
+
+.lettering { padding: var(--m) var(--m) 0; font-size: 1.12em; }
+.lettering a { margin-right: 1.1em; }
+.lettering a[aria-current] { font-style: italic; }
+.lettering a:first-child { margin-right: 2.2em; }
+@media (max-width: 480px) { .lettering nav { display: flex; justify-content: space-between; } .lettering a, .lettering a:first-child { margin: 0; } .shows .label { gap: .1em; } .shows { gap: 2.6rem; } }
+
+.vinyl { font-size: clamp(2.3rem, 9vw, 4rem); line-height: 1.04; letter-spacing: -.022em; font-weight: 400; }
+.vinyl [lang='ko'], .vinyl[lang='ko'] { letter-spacing: -.05em; font-weight: 350; }
+.label { display: flex; flex-direction: column; gap: .5em; line-height: 1.36; }
+.label > span + span { color: var(--soft); }
+.frame { display: block; }
+.frame img { width: 100%; }
+
+/* --- upright: a column of works -------------------------------------------- */
+.wall { display: grid; gap: 4.5rem; padding: 3rem var(--m) 5rem; }
+.hanging, .shows { display: grid; gap: 4.5rem; }
+.frame + .frame { margin-top: 1rem; }
+.hung .label, .cluster .label { margin-top: .9rem; max-width: 26em; }
+.cluster { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: center; }
+.cluster .frame + .frame { margin: 0; }
+.cluster .label { grid-column: 1 / -1; margin: 0; }
+.intro { display: grid; gap: 1.4rem; }
+.flow { font-size: 1.14em; line-height: 1.52; max-width: 34em; }
+.flow p + p, .flow > * + * { margin-top: .8em; }
+.flow h2 { font-style: italic; }
+.flow h2:has([lang='ko']) { font-style: normal; font-weight: 600; }
+.flow blockquote { padding-left: 1.4em; } .flow blockquote p { font-style: italic; } .flow .cite { font-style: normal; color: var(--soft); }
+.flow hr { border: 0; height: 1.4em; margin: 0; }
+.essay { line-height: 1.85; letter-spacing: -.02em; }
+.record { font-size: 1em; line-height: 1.4; }
+.record h2 { color: var(--soft); font-style: normal; margin-bottom: .5em; font-weight: 400; }
+.record li + li { margin-top: .5em; }
+.record .list + .list { margin-top: 2em; }
+.year { display: grid; gap: 2.2rem; }
+.onward.texts { display: grid; gap: 1.6rem; }
+.floor { background: var(--floor); height: 7rem; }
+body { min-height: 100svh; display: flex; flex-direction: column; } .wall { flex: 1; align-content: start; }
+.empty { align-content: center; justify-content: center; } .alone { font-size: 1.1em; }
+.home .wall { gap: 2.2rem; }
+
+/* --- wide: walking along the wall ------------------------------------------- */
+@media (min-width: 860px) and (min-aspect-ratio: 11/10) and (min-height: 480px) {
+  :root { --u: 1svh; --floor-h: 15svh; --line: 45svh; --label: clamp(13.5px, 1.72svh, 20px); }
+  body { height: 100svh; overflow: hidden; display: block; }
+  .lettering { position: fixed; inset: 0 auto auto 0; z-index: 3; padding: 3.4svh var(--m) 0; }
+
+  .wall { height: calc(100svh - var(--floor-h)); display: flex; align-items: flex-start; gap: 0; padding: 0 0 0 calc(var(--m) + 2svh);
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; outline: 0; }
+  .wall::-webkit-scrollbar { display: none; }
+  .wall::after { content: ''; flex: 0 0 24svh; height: 1px; }
+  .wall > *, .hanging > *, .shows > * { flex: none; }
+
+  .hanging, .shows, .year, .onward { display: flex; gap: 0; align-items: flex-start; }
+  .hanging .hung { margin-left: calc(var(--gap) * var(--u)); }
+  .works .hanging .hung:first-child { margin-left: 0; }
+
+  .hung > a, figure.hung, li.hung.hung, .cluster { display: flex; gap: 2.4svh; align-items: flex-start; }
+  li.hung:has(> a > .frame) { display: block; }
+  .frame { flex: none; height: calc(var(--h) * var(--u)); width: calc(var(--h) * var(--ar) * var(--u)); margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
+  .frame + .frame { margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
+  .cluster .frame + .frame { margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
+  .frame img { height: 100%; box-shadow: 0 .1svh .3svh rgb(0 0 0 / .16), 0 .7svh 2.4svh -.6svh rgb(0 0 0 / .22); }
+  /* Labels all hang at one height, whatever the size of the work. */
+  .hung .label, .cluster .label { margin-top: 56svh; width: 15.5em; max-width: none; max-height: 25svh; }
+
+  .wall > figure.hung, .wall > .hung, .wall > .cluster { margin-left: 20svh; }
+  .cluster.block { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: auto auto 1fr; gap: 3svh; padding-top: calc(var(--line) - 29.5svh); }
+  .cluster.block .frame, .cluster.block .frame + .frame { margin: 0; align-self: center; justify-self: center; }
+  .cluster.block .label { grid-row: 1 / span 2; margin: 0; align-self: end; }
+  .screen .video { height: 56svh; width: auto; margin-top: calc(var(--line) - 28svh); }
+
+  .vinyl { font-size: 9.4svh; }
+  .vinyl.small { font-size: 6.4svh; line-height: 1.2; }
+  .intro { display: grid; grid-template-rows: 53svh auto; row-gap: 3svh; justify-items: start; max-width: min(96svh, 62vw); }
+  .intro .vinyl { align-self: end; }
+  .intro .label { width: 24em; margin: 0; }
+  .intro:has(+ .flow.essay) { max-width: 74svh; }
+  .wall > .intro + .flow, .wall > .intro + .hung { margin-left: 13svh; }
+
+  .flow { height: 62svh; margin: 15svh 0 0 20svh; font-size: clamp(14.5px, 1.95svh, 23px); line-height: 1.48;
+    columns: auto 21em; column-gap: 2.6em; column-fill: auto; max-width: none;
+    width: var(--w, calc(var(--cols) * 23.6em - 2.6em)); }
+  .flow p { orphans: 2; widows: 2; }
+  .flow.short { height: auto; margin-top: var(--line); translate: 0 -50%; font-size: clamp(16px, 2.3svh, 27px); width: 23em; columns: auto; }
+  .essay { line-height: 1.82; columns: auto 22em; width: var(--w, calc(var(--cols) * 24.6em - 2.6em)); }
+  .record { font-size: clamp(13.5px, 1.72svh, 20px); columns: auto 17em; width: var(--w, calc(var(--cols) * 19.6em - 2.6em)); }
+  .record li { break-inside: avoid; } .record h2 { break-after: avoid; }
+  .wall > h2.vinyl { margin: calc(var(--line) - 5svh) 0 0 20svh; }
+  .numeral { margin: calc(var(--line) - 5svh) 0 0 22svh; font-variant-numeric: lining-nums; }
+  .year:first-of-type .numeral { margin-left: 0; }
+  .shows .hung { margin-left: 13svh; }
+  .shows .bare { margin-left: 5svh; } .shows .bare .label { width: 14em; }
+  .numeral + .shows .bare:first-child { margin-left: 9svh; }
+  .shows .hung:not(.bare) + .bare { margin-left: 7svh; }
+  .with { font-style: italic; }
+  .onward .hanging .hung { margin-left: 34svh; }
+  .onward.texts { display: flex; gap: 4em; margin: 56svh 0 0 22svh; } .onward.texts .label { width: 15em; }
+
+  .home .wall { gap: 0; } .home .name { margin-top: calc(var(--line) - 9.8svh); flex: 1 0 auto; padding-right: 6svh; }
+  .home .hung { margin-right: var(--m); } .home .wall > figure.hung { margin-left: 0; } .home picture { display: contents; }
+  .empty { align-content: normal; justify-content: normal; } .alone { margin: 45svh 0 0 auto; width: 17em; font-size: 1em; translate: calc(-38vw + 50%) 0; }
+  .empty::after, .home .wall::after { display: none; }
+
+  /* The floor, and the plan of the wall drawn on it: a line for the wall, a bar
+     for each work, and a dot for whoever is looking. */
+  .floor { position: fixed; inset: auto 0 0; height: var(--floor-h); background: linear-gradient(#d3d5d4, #dfe1e0); }
+  .plan { position: absolute; inset: 50% calc(var(--m) + 2svh) auto; height: 1px; background: rgb(0 0 0 / .32); }
+  .plan i { position: absolute; top: -2px; height: 4px; background: var(--ink); cursor: pointer; transition: height .2s, top .2s; }
+  .plan i::before { content: ''; position: absolute; inset: -14px -1px; }
+  .plan i.t { height: 1px; top: 0; background: #0009; }
+  .plan i:hover { top: -5px; height: 7px; }
+  .plan b { position: absolute; top: 12px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--ink); will-change: left; }
+  .plan.still { display: none; }
+}
+
+sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; font-style: normal; }
+@media (scripting: none) { .wall { scrollbar-width: auto; } .wall::-webkit-scrollbar { display: block; } }
