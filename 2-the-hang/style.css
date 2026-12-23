@@ -35,8 +35,8 @@ h1, h2 { text-wrap: balance; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
-/* 2 — The hang. A wall and labels. The works hang on it side by side, and you
-   walk along; on upright screens they hang one under the other. */
+/* 2 — The hang. A wall and labels. The works hang side by side on one centre
+   line, four to a line; on tablets two, on phones one under the other. */
 :root {
   --wall: #eff0ef; --ink: #161616; --soft: #5c5e5d;
   --m: clamp(16px, 2.2vw, 40px);
@@ -67,13 +67,25 @@ a:hover, .u, .prose p a { text-decoration-color: currentColor; }
 .frame { display: block; }
 .frame img { width: 100%; } .frame picture { display: contents; }
 
-/* --- the wall, upright: a column of works ----------------------------------- */
-.wall { flex: 1; display: grid; gap: 4.5rem; padding: 3rem var(--m) 5rem; align-content: start; }
-.hanging { display: grid; gap: 4.5rem; }
+/* --- one wall: home and contact ---------------------------------------------- */
+.wall { flex: 1; display: grid; gap: 2.2rem; padding: 3rem var(--m) 5rem; align-content: start; }
+.contact .wall { align-content: center; justify-content: center; } .alone { font-size: 1.1em; }
+
+/* --- the works, under one another --------------------------------------------- */
+.hanging, .works .page { display: grid; gap: 4.5rem; align-content: start; }
 .frame + .frame { margin-top: 1rem; }
 .hung .label { margin-top: .9rem; max-width: 26em; }
-.home .wall { gap: 2.2rem; }
-.empty { align-content: center; justify-content: center; } .alone { font-size: 1.1em; }
+/* --- and side by side, two to a line and then four: the pictures on one centre
+   line, the labels under them all at one height. No picture outgrows the window. */
+@media (min-width: 641px) {
+  .works .page { gap: 0; padding-bottom: 0; }
+  .works .hanging { --k: var(--two); --u: min(var(--k) * 1vw, 1.2svh); grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 0 2vw; }
+  .works .hung { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 12.5em; padding-bottom: clamp(4rem, 6vw, 8rem); }
+  .works .hung > a { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-content: start; align-items: center; column-gap: 1.3vw; scroll-margin-block: 2rem; } .works .hung > a:has(.frame + .frame) { grid-template-columns: auto auto; }
+  .works .frame { width: calc(var(--h) * var(--ar) * var(--u)); margin: 0; }
+  .works .label { grid-area: 2 / 1 / auto / -1; align-self: start; margin-top: 1.6vw; width: 0; min-width: max(100%, 12.5em); max-width: none; text-wrap: pretty; }
+}
+@media (min-width: 1000px) { .works .hanging { --k: var(--four); grid-template-columns: repeat(4, auto); } }
 
 /* --- an ordinary page -------------------------------------------------------- */
 .page { flex: 1; padding: 3rem var(--m) 5rem; }
@@ -129,40 +141,28 @@ figcaption, .cap { color: var(--soft); margin-top: .8em; } .cap { margin-top: 0;
 
   /* The next works hang on one line again, their labels at one height. */
   .onward { margin-top: clamp(5rem, 9vw, 10rem); } .page .onward .hung:nth-child(n) { display: grid; }
-  .page .hanging { grid-template-columns: repeat(3, auto); grid-template-rows: calc(var(--top) * 1vw) auto; justify-content: space-between; gap: 1.6vw 3vw; } .page .hanging .hung { grid-row: span 2; grid-template-rows: subgrid; }
-  .page .hung > a { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-auto-flow: column; justify-content: start; column-gap: 1.3vw; align-items: center; } .page .hung .frame { width: calc(var(--h) * var(--ar) * var(--k) * 1vw); margin: 0; } .page .hung .label { grid-row: 2; grid-column: 1 / -1; align-self: start; margin: 0; width: 0; min-width: 100%; max-width: none; }
+  .onward .hanging { grid-template-columns: repeat(3, auto); grid-template-rows: calc(var(--top) * 1vw) auto; justify-content: space-between; gap: 1.6vw 3vw; } .onward .hung { grid-row: span 2; grid-template-rows: subgrid; }
+  .onward .hung > a { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-auto-flow: column; justify-content: start; column-gap: 1.3vw; align-items: center; } .onward .frame { width: calc(var(--h) * var(--ar) * var(--k) * 1vw); margin: 0; } .onward .hung .label { grid-row: 2; grid-column: 1 / -1; align-self: start; margin: 0; width: 0; min-width: 100%; max-width: none; }
   .onward.texts { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.6rem, 2.6vw, 3.4rem); }
 
   .page > .year { display: grid; grid-template-columns: 2fr 10fr; } .page > .year + .year { margin-top: clamp(4rem, 7vw, 8rem); } .page > .year > h2 { margin: -.14em 0 0; align-self: start; position: sticky; top: var(--m); font-size: clamp(2.3rem, 4vw, 4.6rem); }
   .shows { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2.4vw; } .shows li { padding-bottom: 3.2vw; } .shows .frame { margin-top: 1.2vw; }
 }
 
-/* --- wide: walking along the wall ------------------------------------------- */
+/* --- wide: home and contact are as high as the window, everything on one line ----- */
 @media (min-width: 860px) and (min-aspect-ratio: 11/10) and (min-height: 480px) {
-  /* The unit follows the width too, so that the next work always shows at the edge. */
-  .home, .works, .contact { --u: min(1.13svh, .6vw); --line: 48svh; --label: clamp(13.5px, min(1.85svh, 1.12vw), 21px); height: 100svh; overflow: hidden; display: block; font-size: var(--label); }
+  .home, .contact { --u: min(1.05svh, .57vw); --line: 48svh; --label: clamp(13.5px, min(1.85svh, 1.12vw), 21px); height: 100svh; overflow: hidden; display: block; font-size: var(--label); }
   body:has(.wall) .lettering { position: fixed; inset: 0 auto auto 0; z-index: 3; padding: 3.2svh var(--m) 0; }
 
-  .wall { height: 100svh; display: flex; align-items: flex-start; gap: 0; padding: 0 0 0 var(--m);
-    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; outline: 0; }
-  .wall::-webkit-scrollbar { display: none; }
-  .wall::after { content: ''; flex: 0 0 24svh; height: 1px; }
-  .wall > *, .wall .hanging > * { flex: none; }
-  .wall .hanging { display: flex; gap: 0; align-items: flex-start; }
-  .wall .hanging .hung { margin-left: calc(var(--gap) * var(--u)); } .wall .hanging .hung:first-child { margin-left: 0; }
+  .wall { height: 100svh; display: flex; align-items: flex-start; gap: 0; padding: 0 0 0 var(--m); overflow: auto hidden; }
+  .wall > * { flex: none; }
 
-  .wall .hung > a, .wall figure.hung { display: flex; gap: 2.4svh; align-items: flex-start; }
-  .wall .frame, .wall .frame + .frame { flex: none; height: calc(var(--h) * var(--u)); width: calc(var(--h) * var(--ar) * var(--u)); margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
+  .wall .hung { display: flex; gap: 2.4svh; align-items: flex-start; margin-right: var(--m); }
+  .wall .frame { height: calc(var(--h) * var(--u)); width: calc(var(--h) * var(--ar) * var(--u)); margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
   .wall .frame img { height: 100%; box-shadow: 0 .1svh .3svh rgb(0 0 0 / .16), 0 .7svh 2.4svh -.6svh rgb(0 0 0 / .22); }
-  /* Labels all hang at one height, whatever the size of the work. */
   .wall .hung .label { margin-top: calc(var(--line) + 14 * var(--u)); width: 15.5em; max-width: none; max-height: 34svh; }
-
-  .home { --u: min(1.05svh, .57vw); } .wall .vinyl { font-size: calc(9.6 * var(--u)); }
-  .home .wall { gap: 0; } .home .name { margin-top: calc(var(--line) - 10 * var(--u)); flex: 1 0 auto; padding-right: calc(5 * var(--u)); }
-  .home .hung { margin-right: var(--m); }
-  .empty { justify-content: normal; } .alone { margin: 43svh 0 0 auto; width: 17em; font-size: 1em; translate: calc(-38vw + 50%) 0; }
-  .empty::after, .home .wall::after { display: none; }
+  .wall .name { margin-top: calc(var(--line) - 10 * var(--u)); flex: 1 0 auto; padding-right: calc(5 * var(--u)); font-size: calc(9.6 * var(--u)); }
+  .contact .wall { justify-content: normal; } .alone { margin: 43svh 0 0 auto; width: 17em; font-size: 1em; translate: calc(-38vw + 50%) 0; }
 }
 
 sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; font-style: normal; }
-@media (scripting: none) { .wall { scrollbar-width: auto; } .wall::-webkit-scrollbar { display: block; } }
