@@ -34,22 +34,22 @@ h1, h2 { text-wrap: balance; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
-/* 2 — The hang. A wall, a floor, labels. Upright screens get the same wall
-   turned ninety degrees: one work under the other. */
+/* 2 — The hang. A wall and labels. The works hang on it side by side, and you
+   walk along; on upright screens they hang one under the other. */
 :root {
-  --wall: #eff0ef; --floor: #d9dbda; --ink: #161616; --soft: #5c5e5d;
+  --wall: #eff0ef; --ink: #161616; --soft: #5c5e5d;
   --m: clamp(16px, 2.2vw, 40px);
   --label: 15.5px;
 }
 body {
-  background: var(--wall); color: var(--ink);
+  background: var(--wall); color: var(--ink); min-height: 100svh; display: flex; flex-direction: column;
   font: 400 var(--label)/1.4 'STIX Two Text', 'Noto Serif KR', 'Times New Roman', serif;
   font-synthesis: none;
 }
 cite { font-style: italic; }
 cite [lang='ko'], cite[lang='ko'], [lang='ko'] cite { font-style: normal; }
 a { text-decoration: underline transparent; text-decoration-thickness: .055em; text-underline-offset: .18em; }
-a:hover, .u, .flow p a { text-decoration-color: currentColor; }
+a:hover, .u, .prose p a { text-decoration-color: currentColor; }
 .hung > a, .hung > a:hover { text-decoration: none; }
 .hung > a:hover cite { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .18em; }
 
@@ -57,7 +57,7 @@ a:hover, .u, .flow p a { text-decoration-color: currentColor; }
 .lettering a { margin-right: 1.1em; }
 .lettering a[aria-current] { font-style: italic; }
 .lettering a:first-child { margin-right: 2.2em; }
-@media (max-width: 480px) { .lettering nav { display: flex; justify-content: space-between; } .lettering a, .lettering a:first-child { margin: 0; } .shows .label { gap: .1em; } .shows { gap: 2.6rem; } }
+@media (max-width: 480px) { .lettering nav { display: flex; justify-content: space-between; } .lettering a, .lettering a:first-child { margin: 0; } }
 
 .vinyl { font-size: clamp(2.3rem, 9vw, 4rem); line-height: 1.04; letter-spacing: -.022em; font-weight: 400; }
 .vinyl [lang='ko'], .vinyl[lang='ko'] { letter-spacing: -.05em; font-weight: 350; }
@@ -66,106 +66,95 @@ a:hover, .u, .flow p a { text-decoration-color: currentColor; }
 .frame { display: block; }
 .frame img { width: 100%; }
 
-/* --- upright: a column of works -------------------------------------------- */
-.wall { display: grid; gap: 4.5rem; padding: 3rem var(--m) 5rem; }
-.hanging, .shows { display: grid; gap: 4.5rem; }
+/* --- the wall, upright: a column of works ----------------------------------- */
+.wall { flex: 1; display: grid; gap: 4.5rem; padding: 3rem var(--m) 5rem; align-content: start; }
+.hanging { display: grid; gap: 4.5rem; }
 .frame + .frame { margin-top: 1rem; }
-.hung .label, .cluster .label { margin-top: .9rem; max-width: 26em; }
-.cluster { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: center; }
-.cluster .frame + .frame { margin: 0; }
-.cluster .label { grid-column: 1 / -1; margin: 0; }
-.intro { display: grid; gap: 1.4rem; }
-.flow { font-size: 1.14em; line-height: 1.52; max-width: 34em; }
-.flow p + p, .flow > * + * { margin-top: .8em; }
-.flow h2 { font-style: italic; }
-.flow h2:has([lang='ko']) { font-style: normal; font-weight: 600; }
-.flow blockquote { padding-left: 1.4em; } .flow blockquote p { font-style: italic; } .flow .cite { font-style: normal; color: var(--soft); }
-.flow hr { border: 0; height: 1.4em; margin: 0; }
-.essay { line-height: 1.85; letter-spacing: -.02em; }
-.record { font-size: 1em; line-height: 1.4; }
-.record h2 { color: var(--soft); font-style: normal; margin-bottom: .5em; font-weight: 400; }
-.record li + li { margin-top: .5em; }
-.record .list + .list { margin-top: 2em; }
-.year { display: grid; gap: 2.2rem; }
-.onward.texts { display: grid; gap: 1.6rem; }
-.floor { background: var(--floor); height: 7rem; }
-body { min-height: 100svh; display: flex; flex-direction: column; } .wall { flex: 1; align-content: start; }
-.empty { align-content: center; justify-content: center; } .alone { font-size: 1.1em; }
+.hung .label { margin-top: .9rem; max-width: 26em; }
 .home .wall { gap: 2.2rem; }
+.empty { align-content: center; justify-content: center; } .alone { font-size: 1.1em; }
+
+/* --- an ordinary page -------------------------------------------------------- */
+.page { flex: 1; padding: 3rem var(--m) 5rem; }
+.plate { display: grid; gap: 1.4rem; margin-bottom: 2.6rem; }
+.course { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
+.course .prose + .prose { margin-top: -1.8rem; } .prose:has(> h2) + .prose { margin-top: -2.3rem; }
+.one, .rows { width: 100%; max-width: calc(var(--ar) * 78svh); margin-inline: auto; }
+.rows { max-width: none; display: grid; gap: .8rem; }
+.row { display: flex; gap: .8rem; width: 100%; max-width: calc(var(--sum) * var(--tall) * 1svh); margin-inline: auto; }
+.row figure { flex: calc(var(--ar) * 100) 1 0; min-width: 0; }
+figcaption, .cap { color: var(--soft); margin-top: .8em; } .cap { margin-top: 0; } figcaption { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .row:has(figcaption) { flex-wrap: wrap; row-gap: 1.6rem; } .row:has(figcaption) figure { min-width: 40%; max-width: calc(var(--ar) * 72vw); } }
+.prose { font-size: 1.16em; line-height: 1.52; width: 100%; max-width: 35em; margin-inline: auto; }
+.prose p + p { margin-top: .8em; }
+.prose h2 { font-style: italic; } .prose h2:has([lang='ko']), [lang='ko'] .prose h2 { font-style: normal; font-weight: 600; }
+.prose blockquote { padding-left: 1.4em; } .prose blockquote p { font-style: italic; } .prose .cite { font-style: normal; color: var(--soft); }
+.essay .prose { line-height: 1.86; letter-spacing: -.02em; } .essay .prose + .prose { margin-top: 1.1em; } .essay .prose:has(> h2) { margin-top: 2.8em; } .essay .prose:first-child { margin-top: 0; }
+.essay hr { border: 0; height: 1.4em; margin: 0; }
+.vinyl.year { margin-bottom: -1rem; }
+
+.record { margin-top: 5rem; display: grid; gap: 2.2rem; }
+.list h2 { color: var(--soft); font-weight: 400; margin-bottom: .5em; }
+.record li + li { margin-top: .5em; }
+.lines { display: grid; gap: 2.2rem; } .lines li { padding: .3em 0; } .lines li > * { display: block; } .lines li > * + * { color: var(--soft); }
+.onward { margin-top: 6rem; } .page .onward .hung:nth-child(n + 2) { display: none; }
+.onward.texts { display: grid; gap: 1.6rem; }
+
+.page > .year + .year { margin-top: 4rem; } .page > .year > h2 { margin-bottom: 1.6rem; }
+/* Labels first, all at one height; the posters hang under them. */
+.shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; } .shows li { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding-bottom: 2.4rem; } .shows .label { gap: .25em; } .shows .frame { margin-top: .9rem; }
+.with { font-style: italic; }
+
+/* --- wide pages: the label stays on the right while the rest is read ------------- */
+@media (min-width: 860px) {
+  :root { --label: clamp(15px, 1.12vw, 20px); }
+  .page { padding-top: clamp(2.4rem, 5vw, 5rem); }
+  .hall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 25vw); column-gap: clamp(2.4rem, 4.4vw, 5.5rem); }
+  .hall .plate { grid-area: 1 / 2; align-self: start; position: sticky; top: var(--m); margin: 0; gap: 1.2rem; }
+  .course { grid-area: 1 / 1; gap: clamp(3rem, 4.6vw, 5.5rem); }
+  .plate .vinyl { font-size: clamp(2rem, 3.1vw, 3.9rem); line-height: 1.08; margin-top: -.16em; overflow-wrap: break-word; } .plate .vinyl.small { font-size: clamp(1.7rem, 2.5vw, 3.1rem); line-height: 1.24; }
+  .frame img, .one .video { box-shadow: 0 1px 3px rgb(0 0 0 / .16), 0 6px 22px -5px rgb(0 0 0 / .22); }
+  .rows, .row { gap: 1.3vw; }
+  .prose { font-size: clamp(17px, 1.3vw, 23px); } .course .prose + .prose { margin-top: -2.4vw; } .prose:has(> h2) + .prose { margin-top: -3.4vw; } .essay .prose + .prose { margin-top: 1.1em; }
+
+  .record { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.6rem, 2.6vw, 3.4rem); margin-top: clamp(5rem, 9vw, 10rem); } .record .long { grid-column: span 2; } .record .long ul { columns: 2; column-gap: clamp(1.6rem, 2.6vw, 3.4rem); } .record li { break-inside: avoid; }
+  .lines li { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2em; } .lines .list { display: grid; grid-template-columns: 6.5em 1fr; } .lines .list h2 { padding-top: .3em; margin: 0; }
+
+  /* The next works hang on one line again, their labels at one height. */
+  .onward { margin-top: clamp(5rem, 9vw, 10rem); } .page .onward .hung:nth-child(n) { display: grid; }
+  .page .hanging { grid-template-columns: repeat(3, auto); grid-template-rows: calc(var(--top) * 1vw) auto; justify-content: space-between; gap: 1.6vw 3vw; } .page .hanging .hung { grid-row: span 2; grid-template-rows: subgrid; }
+  .page .hung > a { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-auto-flow: column; justify-content: start; column-gap: 1.3vw; align-items: center; } .page .hung .frame { width: calc(var(--h) * var(--ar) * var(--k) * 1vw); margin: 0; } .page .hung .label { grid-row: 2; grid-column: 1 / -1; align-self: start; margin: 0; width: 0; min-width: 100%; max-width: none; }
+  .onward.texts { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.6rem, 2.6vw, 3.4rem); }
+
+  .page > .year { display: grid; grid-template-columns: 2fr 10fr; } .page > .year + .year { margin-top: clamp(4rem, 7vw, 8rem); } .page > .year > h2 { margin: -.14em 0 0; align-self: start; position: sticky; top: var(--m); font-size: clamp(2.3rem, 4vw, 4.6rem); }
+  .shows { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2.4vw; } .shows li { padding-bottom: 3.2vw; } .shows .frame { margin-top: 1.2vw; }
+}
 
 /* --- wide: walking along the wall ------------------------------------------- */
 @media (min-width: 860px) and (min-aspect-ratio: 11/10) and (min-height: 480px) {
-  :root { --u: 1svh; --floor-h: 15svh; --line: 45svh; --label: clamp(13.5px, 1.72svh, 20px); }
-  body { height: 100svh; overflow: hidden; display: block; }
-  .lettering { position: fixed; inset: 0 auto auto 0; z-index: 3; padding: 3.4svh var(--m) 0; }
+  /* The unit follows the width too, so that the next work always shows at the edge. */
+  .home, .works, .contact { --u: min(1.13svh, .6vw); --line: 48svh; --label: clamp(13.5px, min(1.85svh, 1.12vw), 21px); height: 100svh; overflow: hidden; display: block; font-size: var(--label); }
+  body:has(.wall) .lettering { position: fixed; inset: 0 auto auto 0; z-index: 3; padding: 3.2svh var(--m) 0; }
 
-  .wall { height: calc(100svh - var(--floor-h)); display: flex; align-items: flex-start; gap: 0; padding: 0 0 0 calc(var(--m) + 2svh);
+  .wall { height: 100svh; display: flex; align-items: flex-start; gap: 0; padding: 0 0 0 var(--m);
     overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; outline: 0; }
   .wall::-webkit-scrollbar { display: none; }
   .wall::after { content: ''; flex: 0 0 24svh; height: 1px; }
-  .wall > *, .hanging > *, .shows > * { flex: none; }
+  .wall > *, .wall .hanging > * { flex: none; }
+  .wall .hanging { display: flex; gap: 0; align-items: flex-start; }
+  .wall .hanging .hung { margin-left: calc(var(--gap) * var(--u)); } .wall .hanging .hung:first-child { margin-left: 0; }
 
-  .hanging, .shows, .year, .onward { display: flex; gap: 0; align-items: flex-start; }
-  .hanging .hung { margin-left: calc(var(--gap) * var(--u)); }
-  .works .hanging .hung:first-child { margin-left: 0; }
-
-  .hung > a, figure.hung, li.hung.hung, .cluster { display: flex; gap: 2.4svh; align-items: flex-start; }
-  li.hung:has(> a > .frame) { display: block; }
-  .frame { flex: none; height: calc(var(--h) * var(--u)); width: calc(var(--h) * var(--ar) * var(--u)); margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
-  .frame + .frame { margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
-  .cluster .frame + .frame { margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
-  .frame img { height: 100%; box-shadow: 0 .1svh .3svh rgb(0 0 0 / .16), 0 .7svh 2.4svh -.6svh rgb(0 0 0 / .22); }
+  .wall .hung > a, .wall figure.hung { display: flex; gap: 2.4svh; align-items: flex-start; }
+  .wall .frame, .wall .frame + .frame { flex: none; height: calc(var(--h) * var(--u)); width: calc(var(--h) * var(--ar) * var(--u)); margin-top: calc(var(--line) - var(--h) / 2 * var(--u)); }
+  .wall .frame img { height: 100%; box-shadow: 0 .1svh .3svh rgb(0 0 0 / .16), 0 .7svh 2.4svh -.6svh rgb(0 0 0 / .22); }
   /* Labels all hang at one height, whatever the size of the work. */
-  .hung .label, .cluster .label { margin-top: 56svh; width: 15.5em; max-width: none; max-height: 25svh; }
+  .wall .hung .label { margin-top: calc(var(--line) + 14 * var(--u)); width: 15.5em; max-width: none; max-height: 34svh; }
 
-  .wall > figure.hung, .wall > .hung, .wall > .cluster { margin-left: 20svh; }
-  .cluster.block { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: auto auto 1fr; gap: 3svh; padding-top: calc(var(--line) - 29.5svh); }
-  .cluster.block .frame, .cluster.block .frame + .frame { margin: 0; align-self: center; justify-self: center; }
-  .cluster.block .label { grid-row: 1 / span 2; margin: 0; align-self: end; }
-  .screen .video { height: 56svh; width: auto; margin-top: calc(var(--line) - 28svh); }
-
-  .vinyl { font-size: 9.4svh; }
-  .vinyl.small { font-size: 6.4svh; line-height: 1.2; }
-  .intro { display: grid; grid-template-rows: 53svh auto; row-gap: 3svh; justify-items: start; max-width: min(96svh, 62vw); }
-  .intro .vinyl { align-self: end; }
-  .intro .label { width: 24em; margin: 0; }
-  .intro:has(+ .flow.essay) { max-width: 74svh; }
-  .wall > .intro + .flow, .wall > .intro + .hung { margin-left: 13svh; }
-
-  .flow { height: 62svh; margin: 15svh 0 0 20svh; font-size: clamp(14.5px, 1.95svh, 23px); line-height: 1.48;
-    columns: auto 21em; column-gap: 2.6em; column-fill: auto; max-width: none;
-    width: var(--w, calc(var(--cols) * 23.6em - 2.6em)); }
-  .flow p { orphans: 2; widows: 2; }
-  .flow.short { height: auto; margin-top: var(--line); translate: 0 -50%; font-size: clamp(16px, 2.3svh, 27px); width: 23em; columns: auto; }
-  .essay { line-height: 1.82; columns: auto 22em; width: var(--w, calc(var(--cols) * 24.6em - 2.6em)); }
-  .record { font-size: clamp(13.5px, 1.72svh, 20px); columns: auto 17em; width: var(--w, calc(var(--cols) * 19.6em - 2.6em)); }
-  .record li { break-inside: avoid; } .record h2 { break-after: avoid; }
-  .wall > h2.vinyl { margin: calc(var(--line) - 5svh) 0 0 20svh; }
-  .numeral { margin: calc(var(--line) - 5svh) 0 0 22svh; font-variant-numeric: lining-nums; }
-  .year:first-of-type .numeral { margin-left: 0; }
-  .shows .hung { margin-left: 13svh; }
-  .shows .bare { margin-left: 5svh; } .shows .bare .label { width: 14em; }
-  .numeral + .shows .bare:first-child { margin-left: 9svh; }
-  .shows .hung:not(.bare) + .bare { margin-left: 7svh; }
-  .with { font-style: italic; }
-  .onward .hanging .hung { margin-left: 34svh; }
-  .onward.texts { display: flex; gap: 4em; margin: 56svh 0 0 22svh; } .onward.texts .label { width: 15em; }
-
-  .home .wall { gap: 0; } .home .name { margin-top: calc(var(--line) - 9.8svh); flex: 1 0 auto; padding-right: 6svh; }
-  .home .hung { margin-right: var(--m); } .home .wall > figure.hung { margin-left: 0; } .home picture { display: contents; }
-  .empty { align-content: normal; justify-content: normal; } .alone { margin: 45svh 0 0 auto; width: 17em; font-size: 1em; translate: calc(-38vw + 50%) 0; }
+  .home { --u: min(1.05svh, .57vw); } .wall .vinyl { font-size: calc(9.6 * var(--u)); }
+  .home .wall { gap: 0; } .home .name { margin-top: calc(var(--line) - 10 * var(--u)); flex: 1 0 auto; padding-right: calc(5 * var(--u)); }
+  .home .hung { margin-right: var(--m); } .home picture { display: contents; }
+  .empty { justify-content: normal; } .alone { margin: 43svh 0 0 auto; width: 17em; font-size: 1em; translate: calc(-38vw + 50%) 0; }
   .empty::after, .home .wall::after { display: none; }
-
-  /* The floor, and the plan of the wall drawn on it: a line for the wall, a bar
-     for each work, and a dot for whoever is looking. */
-  .floor { position: fixed; inset: auto 0 0; height: var(--floor-h); background: linear-gradient(#d3d5d4, #dfe1e0); }
-  .plan { position: absolute; inset: 50% calc(var(--m) + 2svh) auto; height: 1px; background: rgb(0 0 0 / .32); }
-  .plan i { position: absolute; top: -2px; height: 4px; background: var(--ink); cursor: pointer; }
-  .plan i::before { content: ''; position: absolute; inset: -14px -1px; }
-  .plan i.t { height: 1px; top: 0; background: #0009; }
-  .plan i:hover { top: -5px; height: 7px; }
-  .plan b { position: absolute; top: 12px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--ink); will-change: left; }
-  .plan.still { display: none; }
 }
 
 sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; font-style: normal; }

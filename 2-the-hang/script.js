@@ -10,12 +10,14 @@ document.addEventListener('click', e => {
 });
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Walking: the wheel, the arrow keys and the plan on the floor all move you
-// along the wall. Touch and trackpads scroll it as they would anything else.
-const wall = document.querySelector('[data-wall]'), plan = document.querySelector('.plan');
+// Walking: the wheel and the arrow keys move you along the wall of works. Touch
+// and trackpads scroll it as they would anything else. All other pages scroll by
+// themselves, the ordinary way.
+const wall = document.querySelector('[data-wall]');
 const wide = matchMedia('(min-width: 860px) and (min-aspect-ratio: 11/10) and (min-height: 480px)');
-const items = [...wall.querySelectorAll('[data-plan]')];
-let target = null, frame = 0, dot;
+if (wall) {
+const items = [...wall.querySelectorAll('.hung')];
+let target = null, frame = 0;
 
 const room = () => wall.scrollWidth - wall.clientWidth;
 const step = () => {
@@ -46,51 +48,21 @@ addEventListener('keydown', e => {
   if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return walk(e.key === 'Home' ? 0 : room()); }
   if (!dir) return;
   e.preventDefault();
-  // To the next thing on the wall; through a long text, one screen at a time.
+  // To the next work on the wall.
   const from = target ?? wall.scrollLeft, page = wall.clientWidth * 0.72;
   const next = items.map(centre).filter(x => dir > 0 ? x > from + 8 : x < from - 8);
   const to = dir > 0 ? Math.min(...next, from + page) : Math.max(...next, from - page);
   walk(to);
 });
 // Following a link with the keyboard brings the work it belongs to into view.
-wall.addEventListener('focusin', e => { if (wide.matches && e.target.matches(':focus-visible') && e.target !== wall) walk(centre(e.target.closest('[data-plan]') ?? e.target)); });
+wall.addEventListener('focusin', e => { if (wide.matches && e.target.matches(':focus-visible') && e.target !== wall) walk(centre(e.target.closest('.hung') ?? e.target)); });
 
-function lay() {
-  // Text panels are as wide as the columns they turned out to need.
-  for (const f of wall.querySelectorAll('[data-flow]:not(.short)')) {
-    f.style.removeProperty('--w');
-    if (!wide.matches) continue;
-    f.style.setProperty('--w', getComputedStyle(f).columnWidth);
-    f.style.setProperty('--w', Math.ceil(f.scrollWidth) + 'px');
-  }
-  plan.replaceChildren(); dot = null;
-  const total = wall.scrollWidth;
-  plan.classList.toggle('still', total <= wall.clientWidth + 2);
-  if (!wide.matches) return;
-  for (const el of items) {
-    const pics = el.dataset.plan === 'text' ? [el] : [...el.querySelectorAll('.frame, .video')];
-    const a = left(pics[0] ?? el), last = pics.at(-1) ?? el, b = left(last) + last.getBoundingClientRect().width;
-    const i = document.createElement('i');
-    i.style.left = a / total * 100 + '%'; i.style.width = (b - a) / total * 100 + '%';
-    if (el.dataset.plan === 'text') i.className = 't';
-    i.addEventListener('click', () => walk(centre(el)));
-    plan.append(i);
-  }
-  dot = plan.appendChild(document.createElement('b'));
-  see();
-}
+// Coming back from a work, you stand where you were.
 const key = 'wall:' + location.pathname;
-function see() {
-  if (dot) dot.style.left = (wall.scrollLeft + wall.clientWidth * (wall.scrollLeft / Math.max(1, room()))) / wall.scrollWidth * 100 + '%';
-}
 let saving;
-wall.addEventListener('scroll', () => { see(); clearTimeout(saving); saving = setTimeout(() => { try { sessionStorage.setItem(key, wall.scrollLeft); } catch {} }, 150); }, { passive: true });
-
-lay();
+wall.addEventListener('scroll', () => { clearTimeout(saving); saving = setTimeout(() => { try { sessionStorage.setItem(key, wall.scrollLeft); } catch {} }, 150); }, { passive: true });
 document.fonts?.ready.then(() => {
-  lay();
   const nav = performance.getEntriesByType('navigation')[0];
   if (wide.matches && nav && nav.type !== 'navigate') { try { wall.scrollLeft = +sessionStorage.getItem(key) || 0; } catch {} }
-  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el && wide.matches) wall.scrollLeft = centre(el); }
 });
-let sizing; addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(lay, 120); });
+}
